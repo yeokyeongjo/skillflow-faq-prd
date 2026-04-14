@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스킬플로 FAQ 자동화 프로젝트 — PRD</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background: #f8f9fb;
+    color: #1a1a2e;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 48px 40px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    font-size: 16px;
+    color: #a8b8d8;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #c8d8f0;
+  }
+  .header-meta span { display: flex; align-items: center; gap: 6px; }
+  .header-meta strong { color: white; }
+
+  /* Section */
+  .section {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8ecf2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin: 24px 0 12px;
+  }
+  .section h3:first-of-type { margin-top: 0; }
+
+  /* Badge */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-blue { background: #e8f0fe; color: #1967d2; }
+  .badge-green { background: #e6f4ea; color: #137333; }
+  .badge-orange { background: #fef3e0; color: #e65100; }
+  .badge-red { background: #fce8e6; color: #c5221f; }
+  .badge-purple { background: #f3e8fd; color: #7627bb; }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th {
+    background: #f4f6f9;
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+    color: #555;
+    font-size: 13px;
+    border-bottom: 2px solid #e0e4ea;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #eef0f4;
+    vertical-align: top;
+  }
+  tr:hover td { background: #fafbfd; }
+
+  /* Flow diagram */
+  .flow {
+    background: #f8f9fb;
+    border-radius: 10px;
+    padding: 28px;
+    margin: 16px 0;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .flow-box {
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .flow-source { background: #e8f0fe; color: #1967d2; border: 1px solid #c5d9f7; }
+  .flow-process { background: #fef3e0; color: #e65100; border: 1px solid #f5d9a8; }
+  .flow-output { background: #e6f4ea; color: #137333; border: 1px solid #b7dfc4; }
+  .flow-action { background: #f3e8fd; color: #7627bb; border: 1px solid #dcc8f0; }
+  .flow-arrow { color: #999; font-size: 18px; font-weight: 700; }
+
+  /* Stat cards */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .stat-card {
+    background: #f8f9fb;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-card .number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1967d2;
+    line-height: 1.2;
+  }
+  .stat-card .label {
+    font-size: 13px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  /* List */
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 6px; }
+
+  /* Callout */
+  .callout {
+    border-left: 4px solid;
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .callout-info { border-color: #1967d2; background: #e8f0fe; }
+  .callout-warn { border-color: #e65100; background: #fef3e0; }
+  .callout-success { border-color: #137333; background: #e6f4ea; }
+
+  /* Link */
+  a { color: #1967d2; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Print */
+  @media print {
+    body { background: white; font-size: 13px; }
+    .container { padding: 0; }
+    .section { box-shadow: none; border: 1px solid #eee; break-inside: avoid; }
+    .header { background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1>스킬플로 FAQ 자동화 프로젝트</h1>
+  <div class="subtitle">스킬플로 문의 대응 자동화 및 FAQ 데이터베이스 운영 체계 구축</div>
+  <div class="header-meta">
+    <span>담당자: <strong>조여경 (기업교육1팀 OM)</strong></span>
+    <span>기간: <strong>2026.04.03 ~ 운영 중</strong></span>
+    <span>버전: <strong>v1.0</strong></span>
+    <span>최종 업데이트: <strong>2026.04.13</strong></span>
+  </div>
+</div>
+
+<!-- 1. 배경 및 목적 -->
+<div class="section">
+  <h2>1. 배경 및 목적</h2>
+
+  <h3>문제 정의</h3>
+  <ul>
+    <li>OM/LD 분들이 스킬플로 세팅, 기능, 장애 관련 문의를 개별적으로 여경님에게 반복 질문</li>
+    <li>동일한 질문이 슬랙 DM, 채널, 스레드에 분산되어 답변이 축적되지 않음</li>
+    <li>배포 공지, 기능 변경 등 최신 정보가 문서화되지 않아 답변 정확도에 한계</li>
+  </ul>
+
+  <h3>목표</h3>
+  <ul>
+    <li><strong>1차 목표 (완료):</strong> 스킬플로 FAQ 데이터베이스를 구축하고, 자동 수집/업데이트 체계를 갖춘다</li>
+    <li><strong>2차 목표 (진행 중):</strong> 슬랙 질문방에서 FAQ 기반 자동 답변을 제공한다</li>
+    <li><strong>3차 목표 (미착수):</strong> LLM 기반 챗봇으로 24시간 즉시 응답 체계를 구축한다</li>
+  </ul>
+</div>
+
+<!-- 2. 데이터 수집 및 학습 체계 -->
+<div class="section">
+  <h2>2. 데이터 수집 및 학습 체계</h2>
+
+  <h3>2-1. 학습 데이터 소스</h3>
+  <p style="color:#555; margin-bottom:16px;">스킬플로 운영에 필요한 정보를 아래 소스에서 수집하고 있습니다.</p>
+
+  <table style="table-layout:fixed; width:100%; word-break:keep-all; overflow-wrap:break-word;">
+    <tr><th style="width:85px;">분류</th><th style="width:300px;">데이터 소스</th><th style="width:90px;">수집 주기</th><th>수집 방식</th><th style="width:100px;">상태</th></tr>
+    <tr>
+      <td rowspan="3" style="font-weight:600; background:#f8f9fb;">실시간<br>변동 데이터</td>
+      <td>지라 FCLXP 프로젝트 (티켓)</td><td>주간</td><td>원격 에이전트 자동</td><td><span class="badge badge-green">가동 중</span></td>
+    </tr>
+    <tr>
+      <td>슬랙 #b2b_product_general, #b2b_1팀_all</td><td>격주</td><td>원격 에이전트 자동</td><td><span class="badge badge-green">가동 중</span></td>
+    </tr>
+    <tr>
+      <td>슬랙 DM / 태깅 메시지 (문의 내역)</td><td>수시</td><td>수동 크롤링</td><td><span class="badge badge-blue">수시 수집</span></td>
+    </tr>
+    <tr>
+      <td rowspan="4" style="font-weight:600; background:#f8f9fb;">정기<br>업데이트 자료</td>
+      <td><a href="https://docs.google.com/document/d/1PSHm3-3hMGu24XpUJT7nwlbL2Z75s68ebCZgkH0RWPI/edit" target="_blank">배포공지 종합 문서 (4월~현재)</a></td><td>격주</td><td>원격 에이전트 + 수동</td><td><span class="badge badge-green">학습 완료</span></td>
+    </tr>
+    <tr>
+      <td>프로덕트 위클리 회의록 (8건)</td><td>격주</td><td>수동 학습</td><td><span class="badge badge-green">학습 완료</span></td>
+    </tr>
+    <tr>
+      <td><a href="https://docs.google.com/presentation/d/18eClYQyVMdOY-d-WWYQrQkrlwSEAi5x1-v2IbY4AomU/edit" target="_blank">온보딩 매뉴얼 (입과 세팅 가이드 107p)</a></td><td>반기</td><td>수동 학습</td><td><span class="badge badge-green">학습 완료</span></td>
+    </tr>
+    <tr>
+      <td>온보딩 영상 스크립트 4건 (<a href="https://docs.google.com/document/d/1kOIhk-NNykvLvcZVlAQskSCEj9BVDiF2PjzcA0fUNQ0/edit" target="_blank">02/04</a> · <a href="https://docs.google.com/document/d/1UyVRIyQCrIXSHH8y8GUIe2hSnDIfy2xkfdLEVtk3Yj4/edit" target="_blank">02/05</a> · <a href="https://docs.google.com/document/d/1UaOmlfm-jVL0MOAcOOaUfhHr0l9YP11eZIT3kxVKlv4/edit" target="_blank">03/03</a> · <a href="https://docs.google.com/document/d/1_7PQrKlrKRy8UYOmPEQiWRy9XaraLY57Vhk3MtAak2w/edit" target="_blank">03/04</a>)</td><td>반기</td><td>수동 학습</td><td><span class="badge badge-green">학습 완료</span></td>
+    </tr>
+    <tr>
+      <td rowspan="4" style="font-weight:600; background:#f8f9fb;">기능별<br>가이드 문서</td>
+      <td><a href="https://docs.google.com/document/d/1PSHm3-3hMGu24XpUJT7nwlbL2Z75s68ebCZgkH0RWPI/edit?tab=t.wcdklj1i66zn" target="_blank">상품 설정 가이드 (수강신청 제한 등)</a></td><td>변경 시</td><td>수동 학습</td><td><span class="badge badge-green">학습 완료</span></td>
+    </tr>
+    <tr>
+      <td><a href="https://fastcampus.atlassian.net/wiki/spaces/SKFL/overview" target="_blank">컨플루언스 skillflo for 사업부 (25p)</a></td><td>분기</td><td>수동 학습</td><td><span class="badge badge-green">학습 완료</span></td>
+    </tr>
+    <tr>
+      <td>CSM SOP 2종 / 프로덕트 가이드 6종<br>
+        <span style="font-size:12px; color:#888;">
+          <a href="https://docs.google.com/presentation/d/1zUeKnPQFqSpHkUZConnCjOplkr0S6Zlj/edit" target="_blank">세팅 가이드</a> ·
+          <a href="https://docs.google.com/presentation/d/1HvMyAC2NlQQhmHw8bzOc7cwfJKZWFQ795dPLiQjODs8/edit" target="_blank">수강신청 고도화</a> ·
+          <a href="https://docs.google.com/presentation/d/1J66asXM2lgzDtqEUSfeYvGZGWh02wEinGHTPxluD4yc/edit" target="_blank">브로셔 수강신청</a> ·
+          <a href="https://docs.google.com/presentation/d/1ipJ7kwz3b6iN2ZHKeJ07RYbS-v9CIrncQBJMhM355QA/edit" target="_blank">기업강의관리</a> ·
+          <a href="https://docs.google.com/presentation/d/1ph8dUbxIORk0zjZD_z081qy2ZWmKBaEAvWhgpzEZ9Dk/edit" target="_blank">설문조사 시험지</a> ·
+          <a href="https://docs.google.com/presentation/d/1Ry7Q67MvHSXS8Kf6XJSH8LMoYKMIzfgh-w9bZeD5S5k/edit" target="_blank">커뮤니티</a>
+        </span>
+      </td><td>변경 시</td><td>수동 학습</td><td><span class="badge badge-green">학습 완료</span></td>
+    </tr>
+    <tr>
+      <td><a href="https://quickest-asterisk-75d.notion.site/21d4576d6ffa80a28abbd78078bb2456" target="_blank">노션 메일링/알림톡 가이드</a></td><td>변경 시</td><td>수동 학습</td><td><span class="badge badge-green">학습 완료</span></td>
+    </tr>
+  </table>
+
+  <h3>2-2. 수집 데이터의 결과물</h3>
+  <p style="color:#555; margin-bottom:16px;">수집된 데이터는 아래 결과물로 정제되어 활용됩니다.</p>
+
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-box flow-source" style="min-width:180px;">학습 데이터 (11개 소스)</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-process">분석 / 정제 / 검수</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-output" style="min-width:160px;"><strong>FAQ DB (64건)</strong><br>Google Sheets</div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>결과물</th><th>형태</th><th>활용처</th><th>현황</th></tr>
+    <tr>
+      <td><strong>FAQ 데이터베이스</strong></td>
+      <td>Google Sheets (64건)<br><a href="https://docs.google.com/spreadsheets/d/1kOyyfQKkSWlEyAT0c8xRP6JGeXKdnZ9P5X1VTCe99iQ/edit" target="_blank">시트 바로가기</a></td>
+      <td>질문방 자동 답변의 지식 기반<br>담당자 직접 조회 가능</td>
+      <td>16개 카테고리, 64건</td>
+    </tr>
+    <tr>
+      <td><strong>슬랙 질문방 자동 답변</strong></td>
+      <td>슬랙 스레드 답변</td>
+      <td>OM/LD 문의 즉시 대응</td>
+      <td>테스트 7건 완료</td>
+    </tr>
+    <tr>
+      <td><strong>주간/격주 크롤링 리포트</strong></td>
+      <td>슬랙 DM 요약</td>
+      <td>담당자가 최신 변경사항 검수 후 FAQ 반영</td>
+      <td>자동 에이전트 2개 가동 중</td>
+    </tr>
+  </table>
+
+  <h3>2-3. 전체 데이터 흐름</h3>
+  <div class="flow">
+    <p style="font-weight:600; margin-bottom:16px; color:#555;">자동 수집 (매주 월요일, PC 꺼져있어도 동작)</p>
+    <div class="flow-row">
+      <div class="flow-box flow-source">지라 FCLXP</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-source">슬랙 채널</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-process">원격 에이전트 분석</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-output">슬랙 DM 요약</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-action">담당자 검수 후 FAQ 반영</div>
+    </div>
+
+    <p style="font-weight:600; margin:20px 0 16px; color:#555;">수동 학습 (반기/분기/변경 시)</p>
+    <div class="flow-row">
+      <div class="flow-box flow-source">온보딩 자료</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-source">배포공지 문서</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-source">가이드 문서</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-process">Claude Code 학습</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-action">FAQ DB 업데이트</div>
+    </div>
+
+    <p style="font-weight:600; margin:20px 0 16px; color:#555;">질문방 운영 (수시)</p>
+    <div class="flow-row">
+      <div class="flow-box flow-source">질문 게시</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-process">FAQ DB 검색</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-process">지라 티켓 검색</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-output">스레드 자동 답변</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box flow-action">담당자 확인/수정</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 시스템 구성 -->
+<div class="section">
+  <h2>3. 결과물 및 시스템 구성</h2>
+
+  <h3>3-1. FAQ 데이터베이스</h3>
+  <table>
+    <tr><th style="width:160px">항목</th><th>내용</th></tr>
+    <tr><td>저장소</td><td>Google Sheets (팀 공용 드라이브) — <a href="https://docs.google.com/spreadsheets/d/1kOyyfQKkSWlEyAT0c8xRP6JGeXKdnZ9P5X1VTCe99iQ/edit" target="_blank">시트 바로가기</a></td></tr>
+    <tr><td>현재 규모</td><td>64건 (2026-04-13 기준)</td></tr>
+    <tr><td>시트 구성</td><td>FAQ (본 데이터) / 메타데이터 / 변경이력</td></tr>
+    <tr><td>컬럼</td><td>ID, 등급(A/B/C), 카테고리, 유형, 제목, 질문, 답변, 태그, 출처, 참고링크, 날짜</td></tr>
+    <tr><td>카테고리</td><td>기초세팅, 수강신청, AI캐미, SSO, 멤버관리, BO운영, 시험, 트러블슈팅, 신규기능, 강의관리, 플레이어, 공지사항, 필수강의, 기업강의관리, 메일링, 커뮤니티</td></tr>
+  </table>
+
+  <h3>3-2. 슬랙 질문방</h3>
+  <table>
+    <tr><th style="width:160px">항목</th><th>내용</th></tr>
+    <tr><td>채널</td><td><code>#스킬플로-질문방</code> (비밀채널, C0AR9DYR8CS)</td></tr>
+    <tr><td>답변 방식</td><td>질문 게시 → FAQ DB 검색 → 스레드 자동 답변 → 담당자 태그 확인</td></tr>
+    <tr><td>답변 보정</td><td><code>[수정]</code> 말머리 댓글 → 답변 수정 + FAQ DB 자동 업데이트</td></tr>
+    <tr><td>답변 전 필수</td><td>지라 FCLXP 프로젝트에서 관련 티켓 검색 → 링크 첨부</td></tr>
+    <tr><td>현재 한계</td><td>5분 주기 폴링, 로컬 세션이 켜져있을 때만 동작</td></tr>
+  </table>
+
+  <h3>3-3. 원격 스케줄 에이전트 (Anthropic 클라우드)</h3>
+  <table>
+    <tr><th>에이전트</th><th>주기</th><th>데이터 소스</th><th>출력</th></tr>
+    <tr>
+      <td><strong>지라 주간 크롤링</strong></td>
+      <td>매주 월 09:03</td>
+      <td>지라 FCLXP 프로젝트<br>(최근 1주 업데이트 티켓)</td>
+      <td>슬랙 DM 요약 전달<br>→ 확인 후 FAQ 시트 반영</td>
+    </tr>
+    <tr>
+      <td><strong>배포공지 격주 읽기</strong></td>
+      <td>매주 월 09:07</td>
+      <td>#b2b_1팀_all<br>#b2b_product_general<br>(최근 2주 메시지)</td>
+      <td>슬랙 DM 요약 전달<br>→ 확인 후 FAQ 시트 반영</td>
+    </tr>
+  </table>
+  <div class="callout callout-info">
+    PC가 꺼져있어도 Anthropic 클라우드에서 자동 실행됩니다. 결과는 담당자 슬랙 DM으로 전달되며, 확인 후 "반영해줘"로 FAQ 시트에 업데이트합니다.
+  </div>
+</div>
+
+<!-- 4. FAQ 구축 이력 -->
+<div class="section">
+  <h2>4. FAQ 구축 이력</h2>
+  <table>
+    <tr><th>날짜</th><th>작업</th><th>결과</th></tr>
+    <tr><td>04/03~04</td><td>슬랙 DM + #b2b_product_general + 매뉴얼 등 30+문서 분석</td><td>43건</td></tr>
+    <tr><td>04/08</td><td>온보딩 영상 스크립트 4건 학습 → 신규 7건 추가</td><td>50건</td></tr>
+    <tr><td>04/13</td><td>Google Sheets 이전 + 슬랙 크롤링 (DM/채널/태깅) → 신규 12건 + 기존 5건 업데이트</td><td>62건</td></tr>
+    <tr><td>04/13</td><td>원격 에이전트 크롤링 결과 반영 + 추가 질의 → 신규 2건 + 기존 2건 업데이트</td><td>64건</td></tr>
+  </table>
+</div>
+
+<!-- 6. 사용 도구 및 인프라 -->
+<div class="section">
+  <h2>5. 사용 도구 및 인프라</h2>
+  <table>
+    <tr><th>도구</th><th>용도</th><th>비용</th></tr>
+    <tr><td>Claude Code (Anthropic)</td><td>FAQ 구축, 자동 답변, 데이터 분석</td><td>기존 구독</td></tr>
+    <tr><td>Anthropic 원격 에이전트</td><td>주간/격주 자동 크롤링</td><td>기존 구독 포함</td></tr>
+    <tr><td>Google Sheets</td><td>FAQ DB 저장소</td><td>무료</td></tr>
+    <tr><td>슬랙 MCP</td><td>채널 읽기/메시지 전송</td><td>무료</td></tr>
+    <tr><td>Atlassian MCP</td><td>지라 FCLXP 티켓 검색</td><td>무료</td></tr>
+    <tr><td>Google Workspace MCP</td><td>캘린더, 문서 읽기/쓰기</td><td>무료</td></tr>
+  </table>
+  <div class="callout callout-success">
+    현재 추가 비용 없이 기존 구독 및 무료 도구만으로 운영 중입니다.
+  </div>
+</div>
+
+<!-- 7. 미해결 과제 -->
+<div class="section">
+  <h2>6. 미해결 과제 — 배포 방식 검토</h2>
+
+  <h3>핵심 이슈</h3>
+  <div class="callout callout-warn">
+    현재 질문방 자동 답변은 <strong>담당자 PC가 켜져있을 때만, 5분 주기</strong>로 동작합니다 (방식 C). 24시간 즉시 응답 또는 더 넓은 사용자 접근을 위해서는 별도 배포가 필요합니다.
+  </div>
+
+  <h3>검토 중인 배포 방식</h3>
+  <table>
+    <tr><th>방식</th><th>설명</th><th>장점</th><th>한계 / 필요 사항</th><th>현황</th></tr>
+    <tr>
+      <td><span class="badge badge-blue">A</span><br><strong>Vercel 웹앱</strong></td>
+      <td>FAQ DB 기반 키워드 검색 웹사이트.<br>비밀번호 잠금, 4탭 구성 (질문하기/최근질문/FAQ/자료모음)</td>
+      <td>무료 배포 (Vercel)<br>24시간 접근 가능<br>슬랙 외부에서도 사용 가능</td>
+      <td>키워드 매칭만 가능 (LLM 없음)<br>맞춤형 답변에 한계</td>
+      <td><span class="badge badge-green">프로토타입 완료</span></td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-blue">B</span><br><strong>슬랙봇 배포</strong></td>
+      <td>Slack Events API로 메시지 감지 → LLM이 FAQ DB 기반 답변 자동 생성</td>
+      <td>멘션 없이 즉시 응답<br>24시간 무중단<br>맞춤형 답변 가능</td>
+      <td><strong>LLM API 비용 발생</strong> (Gemini 무료 티어 한국 리전 차단 확인됨)<br>서버 운영 필요 (Vercel 서버리스 가능)</td>
+      <td><span class="badge badge-orange">LLM 비용 미해결</span></td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-green">C</span><br><strong>Google Sheets DB<br>+ 로컬 Claude Code</strong></td>
+      <td>Google Sheets에 FAQ DB 저장, 담당자의 Claude Code가 슬랙 질문방을 모니터링하며 답변</td>
+      <td>추가 비용 없음<br>LLM 품질 최상<br>지라/슬랙 실시간 검색 가능</td>
+      <td>담당자 PC 켜져있을 때만 동작<br>5분 주기 폴링 (즉시 응답 아님)</td>
+      <td><span class="badge badge-green">현재 운영 중</span></td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-blue">D</span><br><strong>Claude 공식 슬랙 앱</strong></td>
+      <td>슬랙 앱 디렉토리에서 Claude 공식 앱 설치, 질문 시 @Claude 멘션으로 답변 받음</td>
+      <td>완전 무료<br>LLM 성능 최상<br>24시간 즉시 응답</td>
+      <td><strong>@Claude 멘션 필수</strong> (자동 감지 불가)<br><strong>워크스페이스 관리자(IT팀) 승인 필요</strong> — 회사 슬랙에 새 앱 설치 시 관리자 권한이 필요하며, 담당자에게는 해당 권한 없음<br>FAQ 데이터 커스텀 제한적</td>
+      <td><span class="badge badge-purple">검토 중</span></td>
+    </tr>
+  </table>
+
+  <div class="callout callout-info">
+    <strong>현재 판단:</strong> C 방식(현재 운영 중)을 기본으로 유지하면서, B 또는 D 방식으로의 전환을 검토 중입니다. B 방식은 LLM API 비용 확보가, D 방식은 IT팀의 슬랙 앱 설치 승인이 선행되어야 합니다.
+  </div>
+</div>
+
+<!-- 8. 향후 로드맵 -->
+<div class="section">
+  <h2>7. 향후 로드맵</h2>
+  <table>
+    <tr><th>시기</th><th>작업</th><th>상태</th></tr>
+    <tr><td><strong>매주</strong></td><td>지라 크롤링 + 배포공지 → FAQ 자동 업데이트</td><td><span class="badge badge-green">가동 중</span></td></tr>
+    <tr><td><strong>반기</strong></td><td>온보딩 자료 재학습</td><td><span class="badge badge-blue">예정</span></td></tr>
+<tr><td><strong>중기</strong></td><td>슬랙 봇 서버 배포 (방안 확정 후)</td><td><span class="badge badge-purple">방안 검토 중</span></td></tr>
+    <tr style="color:#aaa;"><td><strong>장기</strong></td><td>커스텀 MCP 서버 개발 — 특정 폴더에 Google Sheets 생성, 파일 이동 등 현재 자동화 도구에서 미지원하는 기능 보완</td><td><span class="badge" style="background:#f0f0f0; color:#999;">참고</span></td></tr>
+  </table>
+</div>
+
+<!-- Footer -->
+<div style="text-align:center; color:#999; font-size:12px; margin-top:40px; padding-top:20px; border-top:1px solid #eee;">
+  스킬플로 FAQ 자동화 프로젝트 — 기업교육1팀 조여경 · 2026.04.13
+</div>
+
+</div>
+</body>
+</html>
